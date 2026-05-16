@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickMart — Groceries Delivered in 10–15 Minutes</title>
+<meta name="description" content="QuickMart delivers groceries & essentials from trusted local stores to your doorstep in 10–15 minutes. Serving Qamar Colony.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+@media(max-width:900px){ .services-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:560px){ .services-grid { grid-template-columns:1fr; } }
+
+.cat-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 14px; }
+@media(max-width:900px){ .cat-grid { grid-template-columns:repeat(3,1fr); } }
+@media(max-width:480px){ .cat-grid { grid-template-columns:repeat(2,1fr); } }
+
+.cat-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px 12px 18px;
+  text-align: center; transition: border-color .2s, box-shadow .2s, transform .2s; cursor: default;
+}
+.cat-card:hover { border-color: var(--orange); box-shadow: var(--shadow-sm); transform: translateY(-3px); }
+.cat-icon { font-size: 2.4rem; margin-bottom: 10px; display: block; }
+.cat-name { font-family: var(--serif); font-size: 0.9rem; font-weight: 700; color: var(--ink); display: block; }
+.cat-sub  { font-size: 0.7rem; color: var(--ink3); display: block; margin-top: 3px; }
+
+.trust-bar { background: var(--ink); padding: 24px 6%; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
+.trust-item { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.65); font-size: 0.88rem; }
+.trust-icon { width: 36px; height: 36px; background: rgba(232,98,26,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--orange2); font-size: 1rem; flex-shrink: 0; }
+.trust-label { font-size: 0.88rem; color: rgba(255,255,255,.65); }
+.trust-label strong { display: block; color: rgba(255,255,255,.9); font-weight: 600; font-size: 0.95rem; }
+
+.steps-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; }
+@media(max-width:700px){ .steps-row { grid-template-columns:1fr 1fr; } }
+.steps-row::after { content:''; position:absolute; top:28px; left:12%; right:12%; height:1px; background:var(--border2); pointer-events:none; }
+@media(max-width:700px){ .steps-row::after { display:none; } }
+
+.step-card { padding: 0 20px 40px; text-align: center; position: relative; }
+.step-num { width:56px; height:56px; border-radius:50%; background:var(--orange); color:#fff; font-family:var(--serif); font-size:1.3rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; position:relative; z-index:2; box-shadow:0 4px 16px rgba(232,98,26,.3); }
+.step-icon { font-size: 1.6rem; margin-bottom: 12px; }
+.step-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.step-desc  { font-size: 0.82rem; color: var(--ink3); font-weight: 300; line-height: 1.7; }
+
+.cta-band { background: var(--orange); padding: 64px 6%; text-align: center; position: relative; overflow: hidden; }
+.cta-band::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; }
+.cta-band-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+.cta-band h2 { font-family: var(--serif); font-size: clamp(2rem,4vw,3rem); font-weight: 700; color: #fff; margin-bottom: 12px; line-height: 1.15; }
+.cta-band p  { font-size: 1rem; color: rgba(255,255,255,.8); margin-bottom: 28px; font-weight: 300; }
+.btn-white { display:inline-flex; align-items:center; gap:8px; background:#fff; color:var(--orange); font-family:var(--sans); font-size:0.9rem; font-weight:700; padding:14px 28px; border-radius:30px; border:none; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+.btn-white:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(0,0,0,.15); }
+</style>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-left">
+    <span class="tb-item"><i class="fa-solid fa-location-dot"></i> Gulbarga</span>
+    <span class="tb-item"><i class="fa-solid fa-clock"></i> 7 AM – 10 PM Daily</span>
+  </div>
+  <div class="top-bar-right">
+    <a href="tel:+919535892828" class="tb-item"><i class="fa-solid fa-phone"></i> +91 9535892828</a>
+    <a href="https://www.instagram.com/quick_mart_officiall?igsh=amE2Z2swYjdycmNm" target="_blank" class="tb-item"><i class="fa-brands fa-instagram"></i> Instagram</a>
+  </div>
+</div>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpeg" alt="QuickMart Logo"></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="join-as-rider.html">Join as Rider</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://wa.me/919535892828" class="btn-wa" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Order
+      </a>
+    </div>
+    <button class="hamburger" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="closeNav">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="how-it-works.html">How It Works</a>
+  <a href="join-as-rider.html">Join as Rider</a>
+  <a href="contact.html">Contact</a>
+  <a href="https://wa.me/919535892828" class="btn-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp Order</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow a"></div>
+  <div class="hero-glow b"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-label"><span class="hero-label-dot"></span> Now Delivering · Gulbarga</div>
+      <h1>Groceries &amp; Essentials<br>Delivered <em>in Minutes</em></h1>
+      <p class="hero-sub">QuickMart connects you with trusted local stores for lightning-fast delivery. No app, no wait — order directly on WhatsApp and receive it in 10–15 minutes.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/919535892828" class="btn-primary" target="_blank"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+        <a href="join-as-rider.html" class="btn-secondary"><i class="fa-solid fa-motorcycle"></i> Become a Rider</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-n">10–15</div><div class="hero-stat-l">Min Delivery</div></div>
+        <div class="hero-stat"><div class="hero-stat-n">1–2km</div><div class="hero-stat-l">Short Routes</div></div>
+        <div class="hero-stat"><div class="hero-stat-n">₹0</div><div class="hero-stat-l">Hidden Fees</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <!-- <img src="assets/rider.jpeg" alt="QuickMart Rider delivering groceries"> -->
+        <img
+        src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop"/>
+        <!-- <div class="hero-badge">⚡ 10–15 Min Delivery</div> -->
+      </div>
+
+      <div class="hero-img-wrap">
+       
+        <img
+        src="./assets/grocery-image3.jpg"/>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-icon"><i class="fa-solid fa-bolt"></i></div><div class="trust-label"><strong>Ultra Fast</strong>10–15 min delivery</div></div>
+  <div class="trust-item"><div class="trust-icon"><i class="fa-solid fa-store"></i></div><div class="trust-label"><strong>Local Stores</strong>Trusted partners only</div></div>
+  <div class="trust-item"><div class="trust-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div><div class="trust-label"><strong>Fair Pricing</strong>No hidden charges</div></div>
+  <div class="trust-item"><div class="trust-icon"><i class="fa-brands fa-whatsapp"></i></div><div class="trust-label"><strong>Via WhatsApp</strong>Order in seconds</div></div>
+</div>
+
+<!-- ABOUT INTRO -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-header sr">
+      <div class="eyebrow">About QuickMart</div>
+      <h2 class="sec-title">Your Neighbourhood Store,<br>Now at Rocket Speed</h2>
+      <div class="divider"></div>
+      <p class="sec-sub" style="margin-top:14px">We partner with the best local wholesale and grocery shops around you so you never have to step out for daily essentials. Real stores, real speed, real trust.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card sr d1"><div class="card-icon"><i class="fa-solid fa-bolt" style="color:var(--orange)"></i></div><div class="card-title">Blazing Fast Delivery</div><p class="card-desc">From order confirmation to your doorstep in 10–15 minutes, every single time. No exceptions.</p></div>
+      <div class="card sr d2"><div class="card-icon"><i class="fa-solid fa-shop" style="color:var(--orange)"></i></div><div class="card-title">Trusted Local Stores</div><p class="card-desc">We source exclusively from verified wholesale and grocery stores in your neighbourhood.</p></div>
+      <div class="card sr d3"><div class="card-icon"><i class="fa-solid fa-tags" style="color:var(--orange)"></i></div><div class="card-title">Honest Pricing</div><p class="card-desc">Market-standard prices with zero hidden charges. What you see on WhatsApp is what you pay.</p></div>
+      <div class="card sr"><div class="card-icon"><i class="fa-solid fa-location-pin" style="color:var(--orange)"></i></div><div class="card-title">Hyperlocal Service</div><p class="card-desc">Serving your streets, your lanes, your colony. Genuinely local, genuinely fast.</p></div>
+      <div class="card sr d1"><div class="card-icon"><i class="fa-solid fa-shield-halved" style="color:var(--orange)"></i></div><div class="card-title">Safe Delivery</div><p class="card-desc">Sealed and clean packaging with careful handling — your order arrives in perfect condition.</p></div>
+      <div class="card sr d2"><div class="card-icon"><i class="fa-solid fa-headset" style="color:var(--orange)"></i></div><div class="card-title">Instant Support</div><p class="card-desc">Real humans on WhatsApp. Issues are resolved in minutes, not hours — always.</p></div>
+    </div>
+    <div class="sr" style="margin-top:40px"><a href="about.html" class="btn-outline-dark">Learn More About Us <i class="fa-solid fa-arrow-right"></i></a></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS PREVIEW -->
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header center sr">
+      <div class="eyebrow">The Process</div>
+      <h2 class="sec-title">Order in 4 Simple Steps</h2>
+      <div class="divider center"></div>
+      <p class="sec-sub" style="margin-top:14px">No app downloads. No sign-ups. Just WhatsApp and you're done in seconds.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step-card sr"><div class="step-num">1</div><div class="step-icon"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i></div><div class="step-title">Open WhatsApp Catalog</div><p class="step-desc">Browse our complete product catalog directly inside WhatsApp — no download needed.</p></div>
+      <div class="step-card sr d1"><div class="step-num">2</div><div class="step-icon"><i class="fa-solid fa-cart-shopping" style="color:var(--orange)"></i></div><div class="step-title">Select &amp; Confirm</div><p class="step-desc">Pick your items and send a message. Order confirmed by our team within seconds.</p></div>
+      <div class="step-card sr d2"><div class="step-num">3</div><div class="step-icon"><i class="fa-solid fa-motorcycle" style="color:var(--orange)"></i></div><div class="step-title">Rider Picks Up</div><p class="step-desc">A nearby QuickMart rider collects your packed order and heads straight to you.</p></div>
+      <div class="step-card sr d3"><div class="step-num">4</div><div class="step-icon"><i class="fa-solid fa-house-chimney" style="color:var(--orange)"></i></div><div class="step-title">Delivered in 10–15 Min</div><p class="step-desc">Sit back. Your fresh order arrives at your door faster than you expect.</p></div>
+    </div>
+    <div class="sr" style="text-align:center;margin-top:36px"><a href="how-it-works.html" class="btn-orange">See Full Details <i class="fa-solid fa-arrow-right"></i></a></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section section-tinted">
+  <div class="container">
+    <div class="section-header center sr">
+      <div class="eyebrow">What We Deliver</div>
+      <h2 class="sec-title">Everything You Need, One Message Away</h2>
+      <div class="divider center"></div>
+    </div>
+    <!-- <div class="cat-grid sr">
+      <div class="cat-card"><span class="cat-icon">🥕</span><span class="cat-name">Groceries</span><span class="cat-sub">Atta · Dal · Rice</span></div>
+      <div class="cat-card"><span class="cat-icon">🍿</span><span class="cat-name">Snacks</span><span class="cat-sub">Chips · Biscuits</span></div>
+      <div class="cat-card"><span class="cat-icon">🥤</span><span class="cat-name">Beverages</span><span class="cat-sub">Cold drinks · Juice</span></div>
+      <div class="cat-card"><span class="cat-icon">🥛</span><span class="cat-name">Dairy</span><span class="cat-sub">Milk · Curd · Eggs</span></div>
+      <div class="cat-card"><span class="cat-icon">🍎</span><span class="cat-name">Fruits &amp; Veg</span><span class="cat-sub">Fresh · Daily</span></div>
+      <div class="cat-card"><span class="cat-icon">🧼</span><span class="cat-name">Household</span><span class="cat-sub">Cleaning &amp; Care</span></div>
+    </div> -->
+    <div class="cat-grid sr">
+
+      <div class="cat-card">
+        <span class="cat-icon">
+          <i class="fa-solid fa-basket-shopping"></i>
+        </span>
+    
+        <span class="cat-name">Groceries</span>
+        <span class="cat-sub">Atta · Dal · Rice</span>
+      </div>
+    
+      <div class="cat-card">
+        <span class="cat-icon">
+          <i class="fa-solid fa-cookie-bite"></i>
+        </span>
+    
+        <span class="cat-name">Snacks</span>
+        <span class="cat-sub">Chips · Biscuits</span>
+      </div>
+    
+      <div class="cat-card">
+        <span class="cat-icon">
+          <i class="fa-solid fa-bottle-water"></i>
+        </span>
+    
+        <span class="cat-name">Beverages</span>
+        <span class="cat-sub">Cold drinks · Juice</span>
+      </div>
+    
+      <div class="cat-card">
+        <span class="cat-icon">
+          <i class="fa-solid fa-glass-water"></i>
+        </span>
+    
+        <span class="cat-name">Dairy</span>
+        <span class="cat-sub">Milk · Curd · Eggs</span>
+      </div>
+    
+      <div class="cat-card">
+        <span class="cat-icon">
+          <i class="fa-solid fa-apple-whole"></i>
+        </span>
+    
+        <span class="cat-name">Fruits & Veg</span>
+        <span class="cat-sub">Fresh · Daily</span>
+      </div>
+    
+      <div class="cat-card">
+        <span class="cat-icon">
+          <i class="fa-solid fa-pump-soap"></i>
+        </span>
+    
+        <span class="cat-name">Household</span>
+        <span class="cat-sub">Cleaning & Care</span>
+      </div>
+    
+    </div>
+    <div style="text-align:center;margin-top:36px" class="sr"><a href="https://wa.me/919535892828" class="btn-orange" target="_blank"><i class="fa-brands fa-whatsapp"></i> Browse Full Catalog</a></div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-inner sr">
+    <h2>Ready to Order?</h2>
+    <p>Join hundreds of happy customers in Gulbarga who order daily on WhatsApp.</p>
+    <a href="https://wa.me/919535892828" class="btn-white" target="_blank"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Start Ordering Now</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <!-- <div class="logo-wrap"><img src="assets/logo.jpeg" alt="QuickMart"></div> -->
+      <a href="index.html" class="logo-wrap">
+        <img src="assets/logo.jpeg" alt="QuickMart">
+      </a>
+      <p class="footer-tagline">Fast. Local. Reliable. Your neighbourhood delivery partner in Gulbarga.</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/919535892828" class="fsoc" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/quick_mart_officiall?igsh=amE2Z2swYjdycmNm" class="fsoc" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="mailto:quickmart.aprl@gmail.com" class="fsoc" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="join-as-rider.html">Join as Rider</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="https://wa.me/919535892828" target="_blank">Groceries</a>
+      <a href="https://wa.me/919535892828" target="_blank">Dairy &amp; Eggs</a>
+      <a href="https://wa.me/919535892828" target="_blank">Snacks</a>
+      <a href="https://wa.me/919535892828" target="_blank">Fruits &amp; Veg</a>
+      <a href="https://wa.me/919535892828" target="_blank">Household</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="contact-line"><span><i class="fa-brands fa-whatsapp"></i></span>+91 9535892828</div>
+      <div class="contact-line"><span><i class="fa-solid fa-location-dot"></i></span>Gulbarga</div>
+      <div class="contact-line"><span><i class="fa-solid fa-clock"></i></span>7 AM – 10 PM Daily</div>
+      <div class="contact-line"><span><i class="fa-solid fa-envelope"></i></span>quickmart.aprl@gmail.com</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 QuickMart. All rights reserved.</span>
+    <span>Designed for <a href="contact.html">Gulbarga</a> with ❤</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/919535892828" class="wa-float" target="_blank" title="Order on WhatsApp"><i class="fa-brands fa-whatsapp" style="font-size:1.6rem"></i></a>
+
+<script>
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
+  document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+  document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.add('open'));
+  document.getElementById('closeNav').addEventListener('click', () => document.getElementById('mobileNav').classList.remove('open'));
+</script>
+</body>
+</html>

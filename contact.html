@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — QuickMart</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.contact-layout { display:grid; grid-template-columns:1fr 1.4fr; gap:56px; align-items:start; }
+@media(max-width:860px){ .contact-layout { grid-template-columns:1fr; gap:40px; } }
+
+.contact-cards { display:flex; flex-direction:column; gap:14px; }
+.c-card { display:flex; align-items:center; gap:18px; background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px 22px; text-decoration:none; color:var(--ink); transition:border-color .2s,box-shadow .2s,transform .2s; }
+.c-card:hover { border-color:var(--orange); box-shadow:var(--shadow-sm); transform:translateX(4px); }
+.c-card-ico { width:48px; height:48px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+.ico-wa  { background:rgba(37,211,102,.12); color:#25D366; border:1px solid rgba(37,211,102,.22); }
+.ico-loc { background:var(--orange-lt); color:var(--orange); border:1px solid rgba(232,98,26,.18); }
+.ico-ig  { background:rgba(225,48,108,.1); color:#E1306C; border:1px solid rgba(225,48,108,.18); }
+.ico-em  { background:rgba(66,133,244,.1); color:#4285F4; border:1px solid rgba(66,133,244,.18); }
+.c-label { font-size:0.68rem; color:var(--ink3); text-transform:uppercase; letter-spacing:1px; font-weight:500; margin-bottom:3px; }
+.c-val   { font-size:0.95rem; font-weight:600; color:var(--ink); }
+
+.hours-panel { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-sm); }
+.hours-header { background:var(--ink); padding:22px 26px; display:flex; align-items:center; gap:10px; }
+.hours-header h3 { font-family:var(--serif); font-size:1.2rem; font-weight:700; color:#fff; }
+.open-dot { width:8px; height:8px; border-radius:50%; background:#4ADE80; animation:blink 1.5s infinite; margin-left:auto; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.open-text { font-size:0.72rem; color:#4ADE80; font-weight:600; letter-spacing:0.5px; }
+.hours-body { padding:8px 0; }
+.h-row { display:flex; justify-content:space-between; align-items:center; padding:14px 26px; border-bottom:1px solid var(--border); font-size:0.9rem; }
+.h-row:last-child { border-bottom:none; }
+.h-day  { color:var(--ink3); font-weight:300; }
+.h-time { font-weight:600; color:var(--ink); }
+.h-speed { color:var(--orange); font-size:0.82rem; font-weight:700; display:flex; align-items:center; gap:5px; }
+.hours-cta { padding:20px 26px 26px; border-top:1px solid var(--border); }
+
+.map-wrap { background:var(--bg3); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--ink3); margin-top:14px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-left">
+    <span class="tb-item"><i class="fa-solid fa-location-dot"></i>Gulbarga</span>
+    <span class="tb-item"><i class="fa-solid fa-clock"></i> 7 AM – 10 PM Daily</span>
+  </div>
+  <div class="top-bar-right">
+    <a href="tel:+919535892828" class="tb-item"><i class="fa-solid fa-phone"></i> +91 9535892828</a>
+    <a href="https://www.instagram.com/quick_mart_officiall?igsh=amE2Z2swYjdycmNm" target="_blank" class="tb-item"><i class="fa-brands fa-instagram"></i> Instagram</a>
+  </div>
+</div>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpeg" alt="QuickMart Logo"></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="how-it-works.html">How It Works</a><a href="join-as-rider.html">Join as Rider</a><a href="contact.html" class="active">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://wa.me/919535892828" class="btn-wa" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Order
+      </a>
+    </div>
+    <button class="hamburger" id="menuBtn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="closeNav">&times;</button>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="how-it-works.html">How It Works</a><a href="join-as-rider.html">Join as Rider</a><a href="contact.html">Contact</a>
+  <a href="https://wa.me/919535892828" class="btn-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp Order</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">Reach Us</div>
+    <h1>Contact QuickMart</h1>
+    <p>We're real humans on WhatsApp — reach us anytime during business hours.</p>
+  </div>
+</div>
+
+<section class="section section-cream">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="sr">
+        <div class="eyebrow">Get In Touch</div>
+        <h2 class="sec-title">Always Here<br>For You</h2>
+        <div class="divider"></div>
+        <p class="sec-sub" style="margin-top:16px;margin-bottom:28px">Whether you have a question, feedback, or need support — our team responds within minutes on WhatsApp.</p>
+        <div class="contact-cards">
+          <a href="https://wa.me/919535892828" class="c-card" target="_blank">
+            <div class="c-card-ico ico-wa"><i class="fa-brands fa-whatsapp"></i></div>
+            <div><div class="c-label">WhatsApp — Orders &amp; Support</div><div class="c-val">+91 9535892828</div></div>
+          </a>
+          <div class="c-card">
+            <div class="c-card-ico ico-loc"><i class="fa-solid fa-location-dot"></i></div>
+            <div><div class="c-label">Service Area</div><div class="c-val">Qamar Colony, Santraswadi &amp; nearby areas</div></div>
+          </div>
+          <a href="https://www.instagram.com/quick_mart_officiall?igsh=amE2Z2swYjdycmNm" class="c-card" target="_blank">
+            <div class="c-card-ico ico-ig"><i class="fa-brands fa-instagram"></i></div>
+            <div><div class="c-label">Instagram</div><div class="c-val">@quickmart</div></div>
+          </a>
+          <a href="mailto:quickmart@email.com" class="c-card">
+            <div class="c-card-ico ico-em"><i class="fa-solid fa-envelope"></i></div>
+            <div><div class="c-label">Email</div><div class="c-val">quickmart.aprl@gmail.com</div></div>
+          </a>
+        </div>
+        <div class="map-wrap">
+          <i class="fa-solid fa-map-location-dot" style="font-size:2rem;color:var(--orange)"></i>
+          <span style="font-size:0.9rem;font-weight:500;color:var(--ink2)">Qamar Colony, Santraswadi, Gulbarga, Karnataka, India</span>
+          <span style="font-size:0.78rem">Service area: 1–2 km radius</span>
+        </div>
+      </div>
+
+      <div class="sr d1">
+        <div class="hours-panel">
+          <div class="hours-header">
+            <h3>Business Hours</h3>
+            <span class="open-dot"></span>
+            <span class="open-text">OPEN NOW</span>
+          </div>
+          <div class="hours-body">
+            <div class="h-row"><span class="h-day">Monday – Friday</span><span class="h-time">7:00 AM – 10:00 PM</span></div>
+            <div class="h-row"><span class="h-day">Saturday</span><span class="h-time">7:00 AM – 10:00 PM</span></div>
+            <div class="h-row"><span class="h-day">Sunday</span><span class="h-time">8:00 AM – 9:00 PM</span></div>
+            <div class="h-row"><span class="h-day">Avg. Delivery Time</span><span class="h-speed"><i class="fa-solid fa-bolt"></i> 10–15 minutes</span></div>
+          </div>
+          <div class="hours-cta">
+            <a href="https://wa.me/919535892828" class="btn-orange" target="_blank" style="width:100%;justify-content:center"><i class="fa-brands fa-whatsapp"></i> Message Us Now</a>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 22px">
+          <h4 style="font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:16px">Quick Links</h4>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <a href="https://wa.me/919535892828" class="btn-orange" target="_blank" style="justify-content:center"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+            <a href="join-as-rider.html" class="btn-outline-dark" style="justify-content:center"><i class="fa-solid fa-motorcycle"></i> Join as Delivery Partner</a>
+            <a href="how-it-works.html" class="btn-outline-dark" style="justify-content:center"><i class="fa-solid fa-circle-info"></i> How It Works</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand"><a href="contact.html" class="logo-wrap">
+      <img src="assets/logo.jpeg" alt="QuickMart">
+    </a><p class="footer-tagline">Fast. Local. Reliable. Your neighbourhood delivery partner in Gulbarga.</p><div class="footer-socials"><a href="https://wa.me/919535892828" class="fsoc" target="_blank"><i class="fa-brands fa-whatsapp"></i></a><a href="https://www.instagram.com/quick_mart_officiall?igsh=amE2Z2swYjdycmNm" class="fsoc" target="_blank"><i class="fa-brands fa-instagram"></i></a><a href="mailto:quickmart.aprl@gmail.com" class="fsoc"><i class="fa-solid fa-envelope"></i></a></div></div>
+    <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="how-it-works.html">How It Works</a><a href="join-as-rider.html">Join as Rider</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h4>Categories</h4><a href="https://wa.me/919535892828" target="_blank">Groceries</a><a href="https://wa.me/919535892828" target="_blank">Dairy &amp; Eggs</a><a href="https://wa.me/919535892828" target="_blank">Snacks</a><a href="https://wa.me/919535892828" target="_blank">Fruits &amp; Veg</a><a href="https://wa.me/919535892828" target="_blank">Household</a></div>
+    <div class="footer-col"><h4>Contact</h4><div class="contact-line"><span><i class="fa-brands fa-whatsapp"></i></span>+91 9535892828</div><div class="contact-line"><span><i class="fa-solid fa-location-dot"></i></span>Gulbarga</div><div class="contact-line"><span><i class="fa-solid fa-clock"></i></span>7 AM – 10 PM Daily</div><div class="contact-line"><span><i class="fa-solid fa-envelope"></i></span>quickmart.aprl@gmail.com</div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 QuickMart. All rights reserved.</span><span>Designed for <a href="contact.html">Gulbarga</a> with ❤</span></div>
+</footer>
+
+<a href="https://wa.me/919535892828" class="wa-float" target="_blank"><i class="fa-brands fa-whatsapp" style="font-size:1.6rem"></i></a>
+
+<script>
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
+  document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+  document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.add('open'));
+  document.getElementById('closeNav').addEventListener('click', () => document.getElementById('mobileNav').classList.remove('open'));
+</script>
+</body>
+</html>

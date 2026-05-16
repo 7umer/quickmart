@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join as Rider — QuickMart</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.earn-band { background:var(--ink); padding:56px 6%; }
+.earn-inner { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+@media(max-width:800px){ .earn-inner { grid-template-columns:1fr; gap:36px; } }
+.earn-fig { font-family:var(--serif); font-size:clamp(3.5rem,7vw,6rem); font-weight:700; color:var(--orange); line-height:1; margin-bottom:8px; }
+.earn-sub { font-size:1rem; color:rgba(255,255,255,.55); font-weight:300; margin-bottom:28px; }
+.earn-chips { display:flex; flex-wrap:wrap; gap:10px; }
+.earn-chip { background:rgba(232,98,26,.15); border:1px solid rgba(232,98,26,.28); color:var(--orange2); font-size:0.82rem; font-weight:600; padding:8px 14px; border-radius:4px; }
+.earn-right { display:flex; flex-direction:column; gap:14px; }
+.e-row { display:flex; align-items:center; gap:14px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius-lg); padding:16px 18px; }
+.e-ico { width:44px; height:44px; border-radius:8px; background:rgba(232,98,26,.15); display:flex; align-items:center; justify-content:center; color:var(--orange2); font-size:1.2rem; flex-shrink:0; }
+.e-title { font-size:0.9rem; font-weight:600; color:rgba(255,255,255,.9); margin-bottom:2px; }
+.e-desc  { font-size:0.78rem; color:rgba(255,255,255,.45); font-weight:300; }
+
+.req-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+@media(max-width:600px){ .req-grid { grid-template-columns:1fr; } }
+.req-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px 22px; display:flex; align-items:flex-start; gap:14px; transition:border-color .2s; }
+.req-card:hover { border-color:var(--orange); }
+.req-ico-wrap { width:44px; height:44px; border-radius:8px; background:var(--orange-lt); border:1px solid rgba(232,98,26,.18); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+.req-title { font-family:var(--serif); font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:4px; }
+.req-desc  { font-size:0.82rem; color:var(--ink3); font-weight:300; line-height:1.65; }
+
+.apply-box { max-width:640px; margin:0 auto; background:var(--bg2); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); }
+.apply-box-top { background:var(--orange); padding:28px 36px; text-align:center; }
+.apply-box-top h3 { font-family:var(--serif); font-size:1.6rem; font-weight:700; color:#fff; margin-bottom:6px; }
+.apply-box-top p  { font-size:0.9rem; color:rgba(255,255,255,.8); font-weight:300; }
+.apply-box-body { padding:36px; }
+.apply-steps { display:flex; flex-direction:column; gap:16px; margin-bottom:32px; }
+.apply-step { display:flex; align-items:flex-start; gap:14px; }
+.as-num { width:28px; height:28px; border-radius:50%; background:var(--orange); color:#fff; font-size:0.78rem; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.as-text { font-size:0.9rem; color:var(--ink2); font-weight:400; line-height:1.55; }
+.as-text strong { color:var(--ink); font-weight:600; }
+.apply-wa-btn { display:flex; align-items:center; justify-content:center; gap:10px; background:#25D366; color:#fff; font-family:var(--sans); font-size:1rem; font-weight:700; padding:16px 32px; border-radius:8px; text-decoration:none; transition:background .2s,transform .2s,box-shadow .2s; width:100%; }
+.apply-wa-btn:hover { background:#1db954; transform:translateY(-2px); box-shadow:0 6px 20px rgba(37,211,102,.35); }
+.apply-note { text-align:center; font-size:0.78rem; color:var(--ink3); margin-top:12px; }
+.urgency-tag { display:inline-flex; align-items:center; gap:6px; background:rgba(232,98,26,.1); border:1px solid rgba(232,98,26,.25); color:var(--orange); font-size:0.78rem; font-weight:700; padding:6px 14px; border-radius:30px; letter-spacing:0.5px; margin-bottom:20px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-left">
+    <span class="tb-item"><i class="fa-solid fa-location-dot"></i>Gulbarga</span>
+    <span class="tb-item"><i class="fa-solid fa-clock"></i> 7 AM – 10 PM Daily</span>
+  </div>
+  <div class="top-bar-right">
+    <a href="tel:+919535892828" class="tb-item"><i class="fa-solid fa-phone"></i> +91 9535892828</a>
+    <a href="https://www.instagram.com/quick_mart_officiall?igsh=amE2Z2swYjdycmNm" target="_blank" class="tb-item"><i class="fa-brands fa-instagram"></i> Instagram</a>
+  </div>
+</div>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.jpeg" alt="QuickMart Logo"></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="how-it-works.html">How It Works</a><a href="join-as-rider.html" class="active">Join as Rider</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://wa.me/919535892828" class="btn-wa" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Order
+      </a>
+    </div>
+    <button class="hamburger" id="menuBtn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="closeNav">&times;</button>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="how-it-works.html">How It Works</a><a href="join-as-rider.html">Join as Rider</a><a href="contact.html">Contact</a>
+  <a href="https://wa.me/919535892828" class="btn-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp Order</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">Delivery Partners</div>
+    <h1>Ride. Earn. Stay Local.</h1>
+    <p>Work within 1–2 km of home. Set your own hours. Get paid the same day. Limited slots available.</p>
+  </div>
+</div>
+
+<div class="earn-band">
+  <div class="earn-inner">
+    <div class="sr">
+      <div class="urgency-tag"><i class="fa-solid fa-bolt"></i> Limited Slots — Apply Fast</div>
+      <div class="earn-fig">₹400–₹700</div>
+      <div class="earn-sub">Earn every single day · Flexible schedule</div>
+      <div class="earn-chips">
+        <div class="earn-chip">₹20–₹30 per delivery</div>
+        <div class="earn-chip">Peak hour bonus</div>
+        <div class="earn-chip">🎁 Joining bonus</div>
+        <div class="earn-chip">1–2 km only</div>
+        <div class="earn-chip">Daily or weekly pay</div>
+      </div>
+    </div>
+    <div class="earn-right sr d1">
+      <div class="e-row"><div class="e-ico"><i class="fa-solid fa-clock"></i></div><div><div class="e-title">Flexible Timings</div><div class="e-desc">Morning, afternoon, evening — work when you want. No fixed shift or boss.</div></div></div>
+      <div class="e-row"><div class="e-ico"><i class="fa-solid fa-map-location-dot"></i></div><div><div class="e-title">Short 1–2 km Routes Only</div><div class="e-desc">All deliveries stay near your home. No long rides, no wasted fuel.</div></div></div>
+      <div class="e-row"><div class="e-ico"><i class="fa-solid fa-money-bill-wave"></i></div><div><div class="e-title">Daily or Weekly Payout</div><div class="e-desc">Choose same-day payment or collect weekly — your preference, always.</div></div></div>
+      <div class="e-row"><div class="e-ico"><i class="fa-solid fa-gift"></i></div><div><div class="e-title">Joining Bonus After 35–40 Drops</div><div class="e-desc">Complete your first 35–40 deliveries and earn a welcome bonus automatically.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-header sr">
+      <div class="eyebrow">Requirements</div>
+      <h2 class="sec-title">What You Need to Join</h2>
+      <div class="divider"></div>
+      <p class="sec-sub" style="margin-top:14px">Joining QuickMart as a delivery partner is simple. Here is everything you need to get started.</p>
+    </div>
+    <div class="req-grid">
+      <div class="req-card sr"><div class="req-ico-wrap"><i class="fa-solid fa-motorcycle" style="color:var(--orange)"></i></div><div><div class="req-title">A Bike or Scooter</div><p class="req-desc">Any working two-wheeler is fine — bike, scooter, or moped. Must have valid insurance.</p></div></div>
+      <div class="req-card sr d1"><div class="req-ico-wrap"><i class="fa-solid fa-mobile-screen" style="color:var(--orange)"></i></div><div><div class="req-title">A Smartphone with WhatsApp</div><p class="req-desc">All orders come via WhatsApp. Any Android or iPhone with an active SIM is sufficient.</p></div></div>
+      <div class="req-card sr d2"><div class="req-ico-wrap"><i class="fa-solid fa-id-card" style="color:var(--orange)"></i></div><div><div class="req-title">Valid ID Proof</div><p class="req-desc">Aadhar card or any government-issued photo ID is required during onboarding.</p></div></div>
+      <div class="req-card sr d3"><div class="req-ico-wrap"><i class="fa-solid fa-location-dot" style="color:var(--orange)"></i></div><div><div class="req-title">Based in Gulbarga Areas</div><p class="req-desc">We currently operate in Gulbarga. You must live or work within the service area.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header center sr">
+      <div class="eyebrow">Apply Now</div>
+      <h2 class="sec-title">Ready to Start Earning?</h2>
+      <div class="divider center"></div>
+      <p class="sec-sub" style="margin-top:14px;margin:14px auto 0">The entire application takes less than 2 minutes on WhatsApp.</p>
+    </div>
+    <div class="sr" style="margin-top:40px">
+      <div class="apply-box">
+        <div class="apply-box-top">
+          <h3>Apply in 3 Simple Steps</h3>
+          <p>No forms, no office visit. Everything on WhatsApp.</p>
+        </div>
+        <div class="apply-box-body">
+          <div class="apply-steps">
+            <div class="apply-step"><div class="as-num">1</div><div class="as-text"><strong>Click the button below</strong> to open WhatsApp with a pre-filled message. Or save our number and message "I want to join as a QuickMart rider".</div></div>
+            <div class="apply-step"><div class="as-num">2</div><div class="as-text"><strong>Share your name, area, and bike details.</strong> We will ask you a few quick questions over WhatsApp — the whole process takes less than 5 minutes.</div></div>
+            <div class="apply-step"><div class="as-num">3</div><div class="as-text"><strong>We call you within 24 hours</strong> to confirm your onboarding. You can start earning the same day or the next morning.</div></div>
+          </div>
+          <a href="https://wa.me/919535892828?text=Hi%2C+I+want+to+join+QuickMart+as+a+Delivery+Partner.+My+name+is+%5BYour+Name%5D+and+I+live+near+Qamar+Colony." class="apply-wa-btn" target="_blank">
+            <i class="fa-brands fa-whatsapp" style="font-size:1.2rem"></i> Apply on WhatsApp Now
+          </a>
+          <p class="apply-note">📍 Currently onboarding riders in Qamar Colony &amp; nearby areas only</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand"><a href="join-as-rider.html" class="logo-wrap">
+      <img src="assets/logo.jpeg" alt="QuickMart">
+    </a><p class="footer-tagline">Fast. Local. Reliable. Your neighbourhood delivery partner in Gulbarga.</p><div class="footer-socials"><a href="https://wa.me/919535892828" class="fsoc" target="_blank"><i class="fa-brands fa-whatsapp"></i></a><a href="https://www.instagram.com/quick_mart_officiall?igsh=amE2Z2swYjdycmNm" class="fsoc" target="_blank"><i class="fa-brands fa-instagram"></i></a><a href="mailto:quickmart.aprl@gmail.com" class="fsoc"><i class="fa-solid fa-envelope"></i></a></div></div>
+    <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="how-it-works.html">How It Works</a><a href="join-as-rider.html">Join as Rider</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h4>Categories</h4><a href="https://wa.me/919535892828" target="_blank">Groceries</a><a href="https://wa.me/919535892828" target="_blank">Dairy &amp; Eggs</a><a href="https://wa.me/919535892828" target="_blank">Snacks</a><a href="https://wa.me/919535892828" target="_blank">Fruits &amp; Veg</a><a href="https://wa.me/919535892828" target="_blank">Household</a></div>
+    <div class="footer-col"><h4>Contact</h4><div class="contact-line"><span><i class="fa-brands fa-whatsapp"></i></span>+91 9535892828</div><div class="contact-line"><span><i class="fa-solid fa-location-dot"></i></span>Gulbarga</div><div class="contact-line"><span><i class="fa-solid fa-clock"></i></span>7 AM – 10 PM Daily</div><div class="contact-line"><span><i class="fa-solid fa-envelope"></i></span>quickmart.aprl@gmail.com</div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 QuickMart. All rights reserved.</span><span>Designed for <a href="contact.html">Gulbarga</a> with ❤</span></div>
+</footer>
+
+<a href="https://wa.me/919535892828" class="wa-float" target="_blank"><i class="fa-brands fa-whatsapp" style="font-size:1.6rem"></i></a>
+
+<script>
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
+  document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+  document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.add('open'));
+  document.getElementById('closeNav').addEventListener('click', () => document.getElementById('mobileNav').classList.remove('open'));
+</script>
+</body>
+</html>
